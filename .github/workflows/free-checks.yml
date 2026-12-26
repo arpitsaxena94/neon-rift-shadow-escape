@@ -1,0 +1,32 @@
+name: Free game checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JavaScript syntax
+        run: node --check game.js
+      - name: Validate PWA manifest
+        run: node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8')); if(!m.name || !m.start_url || !Array.isArray(m.icons) || !m.icons.length) process.exit(1); console.log('Manifest OK:',m.name)"
+      - name: Verify required app files
+        run: |
+          test -s index.html
+          test -s style.css
+          test -s game.js
+          test -s sw.js
+          test -s assets/icon.svg
+          grep -q 'manifest.webmanifest' index.html
+          grep -q 'game.js' index.html
