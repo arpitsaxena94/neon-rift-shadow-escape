@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#090b1d">
+  <meta name="description" content="Neon Rift: Shadow Escape — a fast neon maze adventure.">
+  <title>Neon Rift: Shadow Escape</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>NEON RIFT</strong><small>SHADOW ESCAPE</small></div></div>
+      <div class="stats">
+        <div><small>LEVEL</small><b id="level">01</b></div>
+        <div><small>SHARDS</small><b id="shards">0</b></div>
+        <div><small>BEST</small><b id="best">0</b></div>
+      </div>
+    </header>
+    <section class="game-panel">
+      <div class="stage-head"><span id="objective">Find the key. Reach the portal.</span><span id="status">READY</span></div>
+      <div class="canvas-wrap"><canvas id="game" aria-label="Neon maze game"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <div class="eyebrow">A SIGNAL IN THE DARK</div>
+            <h1 id="overlay-title">ESCAPE<br><em>THE RIFT</em></h1>
+            <p id="overlay-copy">Collect the cyan key, avoid sentry bots and reach the portal before the maze consumes you.</p>
+            <button id="start-btn">START RUN <span>→</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="hint"><span class="keycap">WASD</span> / <span class="keycap">↑↓←→</span> MOVE <i>•</i> <span class="keycap">SPACE</span> PULSE</div>
+        <div class="mobile-pad">
+          <button data-dir="up" aria-label="Move up">▲</button>
+          <div><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div>
+        </div>
+        <button class="pulse-btn" id="pulse-btn">⚡ PULSE</button>
+      </div>
+    </section>
+    <footer><span>ESCAPE IS A CHOICE.</span><span>NEON RIFT <b>v0.1</b></span></footer>
+  </main>
+  <script src="game.js"></script>
+  <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+</body>
+</html>
